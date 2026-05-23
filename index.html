@@ -1,0 +1,411 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Delete Your AIQuiz Account</title>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet"/>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --bg: #0e0e0f;
+      --surface: #161618;
+      --border: #2a2a2e;
+      --accent: #e8533a;
+      --accent-soft: rgba(232, 83, 58, 0.12);
+      --text: #f0ede8;
+      --muted: #7a7a82;
+      --card: #1c1c1f;
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: 'DM Sans', sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      min-height: 100vh;
+      font-weight: 300;
+      line-height: 1.6;
+      overflow-x: hidden;
+    }
+
+    /* Subtle noise texture overlay */
+    body::before {
+      content: '';
+      position: fixed;
+      inset: 0;
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.04'/%3E%3C/svg%3E");
+      pointer-events: none;
+      z-index: 0;
+      opacity: 0.6;
+    }
+
+    .container {
+      max-width: 680px;
+      margin: 0 auto;
+      padding: 0 24px;
+      position: relative;
+      z-index: 1;
+    }
+
+    /* Header */
+    header {
+      padding: 48px 0 0;
+      animation: fadeUp 0.6s ease both;
+    }
+
+    .logo {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      text-decoration: none;
+      margin-bottom: 64px;
+    }
+
+    .logo-mark {
+      width: 36px;
+      height: 36px;
+      background: var(--accent);
+      border-radius: 10px;
+      display: grid;
+      place-items: center;
+      font-family: 'DM Serif Display', serif;
+      font-size: 18px;
+      color: white;
+      letter-spacing: -1px;
+    }
+
+    .logo-text {
+      font-size: 17px;
+      font-weight: 500;
+      color: var(--text);
+      letter-spacing: -0.2px;
+    }
+
+    .badge {
+      display: inline-block;
+      background: var(--accent-soft);
+      color: var(--accent);
+      font-size: 11px;
+      font-weight: 500;
+      letter-spacing: 1.5px;
+      text-transform: uppercase;
+      padding: 5px 12px;
+      border-radius: 100px;
+      border: 1px solid rgba(232, 83, 58, 0.25);
+      margin-bottom: 20px;
+    }
+
+    h1 {
+      font-family: 'DM Serif Display', serif;
+      font-size: clamp(32px, 6vw, 48px);
+      line-height: 1.1;
+      letter-spacing: -1.5px;
+      color: var(--text);
+      margin-bottom: 16px;
+    }
+
+    h1 em {
+      font-style: italic;
+      color: var(--accent);
+    }
+
+    .subtitle {
+      font-size: 16px;
+      color: var(--muted);
+      max-width: 480px;
+      margin-bottom: 48px;
+    }
+
+    /* Divider */
+    .divider {
+      height: 1px;
+      background: var(--border);
+      margin: 40px 0;
+    }
+
+    /* Steps */
+    .steps-label {
+      font-size: 11px;
+      letter-spacing: 1.8px;
+      text-transform: uppercase;
+      color: var(--muted);
+      margin-bottom: 24px;
+      font-weight: 500;
+    }
+
+    .steps {
+      display: flex;
+      flex-direction: column;
+      gap: 0;
+    }
+
+    .step {
+      display: flex;
+      gap: 20px;
+      padding: 24px 0;
+      border-bottom: 1px solid var(--border);
+      animation: fadeUp 0.5s ease both;
+    }
+
+    .step:first-child { border-top: 1px solid var(--border); }
+
+    .step:nth-child(1) { animation-delay: 0.1s; }
+    .step:nth-child(2) { animation-delay: 0.2s; }
+    .step:nth-child(3) { animation-delay: 0.3s; }
+
+    .step-num {
+      font-family: 'DM Serif Display', serif;
+      font-size: 13px;
+      color: var(--accent);
+      min-width: 24px;
+      padding-top: 2px;
+    }
+
+    .step-content h3 {
+      font-size: 15px;
+      font-weight: 500;
+      color: var(--text);
+      margin-bottom: 4px;
+    }
+
+    .step-content p {
+      font-size: 14px;
+      color: var(--muted);
+      line-height: 1.6;
+    }
+
+    /* Data info cards */
+    .data-section {
+      margin: 40px 0;
+      animation: fadeUp 0.5s ease 0.3s both;
+    }
+
+    .data-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+      margin-top: 20px;
+    }
+
+    @media (max-width: 480px) {
+      .data-grid { grid-template-columns: 1fr; }
+    }
+
+    .data-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 20px;
+    }
+
+    .data-card .card-label {
+      font-size: 10px;
+      letter-spacing: 1.5px;
+      text-transform: uppercase;
+      margin-bottom: 12px;
+      font-weight: 500;
+    }
+
+    .data-card.deleted .card-label { color: var(--accent); }
+    .data-card.kept .card-label { color: #6a9fb5; }
+
+    .data-card ul {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .data-card ul li {
+      font-size: 13px;
+      color: var(--muted);
+      display: flex;
+      align-items: flex-start;
+      gap: 8px;
+    }
+
+    .data-card ul li::before {
+      content: '';
+      width: 5px;
+      height: 5px;
+      border-radius: 50%;
+      margin-top: 6px;
+      flex-shrink: 0;
+    }
+
+    .data-card.deleted ul li::before { background: var(--accent); }
+    .data-card.kept ul li::before { background: #6a9fb5; }
+
+    /* Retention note */
+    .retention-note {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-left: 3px solid var(--accent);
+      border-radius: 0 8px 8px 0;
+      padding: 16px 20px;
+      margin-top: 12px;
+      font-size: 13px;
+      color: var(--muted);
+      line-height: 1.6;
+    }
+
+    .retention-note strong { color: var(--text); font-weight: 500; }
+
+    /* CTA Button */
+    .cta-section {
+      margin: 40px 0 64px;
+      animation: fadeUp 0.5s ease 0.4s both;
+    }
+
+    .cta-section p {
+      font-size: 14px;
+      color: var(--muted);
+      margin-bottom: 20px;
+    }
+
+    .btn-delete {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      background: var(--accent);
+      color: white;
+      text-decoration: none;
+      font-family: 'DM Sans', sans-serif;
+      font-size: 15px;
+      font-weight: 500;
+      padding: 16px 32px;
+      border-radius: 12px;
+      transition: opacity 0.2s, transform 0.2s;
+      letter-spacing: -0.2px;
+    }
+
+    .btn-delete:hover {
+      opacity: 0.88;
+      transform: translateY(-1px);
+    }
+
+    .btn-delete svg {
+      width: 16px;
+      height: 16px;
+      flex-shrink: 0;
+    }
+
+    .contact-line {
+      margin-top: 20px;
+      font-size: 13px;
+      color: var(--muted);
+    }
+
+    .contact-line a {
+      color: var(--text);
+      text-decoration: underline;
+      text-underline-offset: 3px;
+    }
+
+    /* Footer */
+    footer {
+      border-top: 1px solid var(--border);
+      padding: 24px 0;
+      font-size: 12px;
+      color: var(--muted);
+      display: flex;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(16px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <a class="logo" href="#">
+        <div class="logo-mark">A</div>
+        <span class="logo-text">AIQuiz</span>
+      </a>
+
+      <div class="badge">Account Deletion</div>
+      <h1>Request to delete<br/><em>your account</em></h1>
+      <p class="subtitle">We're sorry to see you go. Follow the steps below to submit a deletion request — we'll process it within 14 days.</p>
+    </header>
+
+    <div class="divider"></div>
+
+    <p class="steps-label">How it works</p>
+    <div class="steps">
+      <div class="step">
+        <span class="step-num">01</span>
+        <div class="step-content">
+          <h3>Fill out the request form</h3>
+          <p>Click the button below and complete the form with your full name and the email address linked to your AIQuiz account.</p>
+        </div>
+      </div>
+      <div class="step">
+        <span class="step-num">02</span>
+        <div class="step-content">
+          <h3>We verify your identity</h3>
+          <p>We may send a confirmation email to verify that the request is coming from the account owner.</p>
+        </div>
+      </div>
+      <div class="step">
+        <span class="step-num">03</span>
+        <div class="step-content">
+          <h3>Your account is deleted</h3>
+          <p>Within 14 days of your verified request, your account and personal data will be permanently removed from our systems.</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="data-section">
+      <p class="steps-label">What happens to your data</p>
+      <div class="data-grid">
+        <div class="data-card deleted">
+          <p class="card-label">Permanently deleted</p>
+          <ul>
+            <li>Your name</li>
+            <li>Email address</li>
+            <li>Payment information</li>
+            <li>Account profile & settings</li>
+          </ul>
+        </div>
+        <div class="data-card kept">
+          <p class="card-label">Retained (anonymized)</p>
+          <ul>
+            <li>Quiz history & scores</li>
+            <li>Aggregated usage data</li>
+            <li>No personal identifiers kept</li>
+          </ul>
+        </div>
+      </div>
+      <div class="retention-note">
+        <strong>Retention period:</strong> Anonymized quiz data may be retained indefinitely for product improvement purposes. This data cannot be linked back to you in any way after your account is deleted.
+      </div>
+    </div>
+
+    <div class="cta-section">
+      <p>Ready to proceed? Submit your request using the form below.</p>
+      <a class="btn-delete" href="https://forms.gle/vTsrZ5h8r5b6Nf16A" target="_blank" rel="noopener noreferrer">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <polyline points="3 6 5 6 21 6"/><path d="M19 6l-1 14H6L5 6"/><path d="M10 11v6M14 11v6"/><path d="M9 6V4h6v2"/>
+        </svg>
+        Submit Deletion Request
+      </a>
+      <p class="contact-line">
+        Questions? Email us at <a href="mailto:Ibukunogundipe2@gmail.com">Ibukunogundipe2@gmail.com</a>
+      </p>
+    </div>
+
+    <footer>
+      <span>© 2026 AIQuiz. All rights reserved.</span>
+      <span>Requests processed within 14 days.</span>
+    </footer>
+  </div>
+</body>
+</html>
