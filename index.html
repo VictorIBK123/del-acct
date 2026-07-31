@@ -9,15 +9,8 @@
     *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
 
     :root {
-      --bg: #0e0e0f;
-      --surface: #161618;
-      --border: #2a2a2e;
-      --accent: #e8533a;
-      --accent-soft: rgba(232, 83, 58, 0.12);
-      --text: #f0ede8;
-      --muted: #7a7a82;
-      --card: #1c1c1f;
-    }
+--bg:#FFFFFF;--surface:#FAFAFA;--border:#E5E7EB;--accent:#007AFF;--accent-soft:rgba(0,122,255,.12);--text:#121212;--muted:#666666;--card:#F9FAFB;}
+@media (prefers-color-scheme: dark){:root{--bg:#121212;--surface:#18181B;--border:#2F2F33;--accent:#0A84FF;--accent-soft:rgba(10,132,255,.15);--text:#FFFFFF;--muted:#A1A1AA;--card:#1E1E1E;}}
 
     html { scroll-behavior: smooth; }
 
@@ -210,7 +203,7 @@
     }
 
     .data-card.deleted .card-label { color: var(--accent); }
-    .data-card.kept .card-label { color: #6a9fb5; }
+    .data-card.kept .card-label { color: var(--accent); }
 
     .data-card ul {
       list-style: none;
@@ -237,7 +230,7 @@
     }
 
     .data-card.deleted ul li::before { background: var(--accent); }
-    .data-card.kept ul li::before { background: #6a9fb5; }
+    .data-card.kept ul li::before { background: var(--accent); }
 
     /* Retention note */
     .retention-note {
